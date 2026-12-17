@@ -29,4 +29,4 @@ multidict==7.3.0
 yarl==1.25.1
 
 # Monitoring
-prometheus-client==0.26.0
+prometheus-client==0.27.0
