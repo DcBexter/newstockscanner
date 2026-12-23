@@ -20,6 +20,7 @@ services:
 
   # Frontend: Web interface for users to view and interact with the data
   frontend:
+    image: ghcr.io/dcbexter/newstockscanner-frontend:${VERSION:-latest}
     build:
       context: ./frontend
       dockerfile: Dockerfile.prod
@@ -30,6 +31,7 @@ services:
 
   # API Service: Provides REST API endpoints for the frontend
   api_service:
+    image: ghcr.io/dcbexter/newstockscanner-backend:${VERSION:-latest}
     build:
       context: ./backend
       dockerfile: Dockerfile.prod
@@ -47,6 +49,7 @@ services:
 
   # Notification Service: Handles sending notifications
   notification_service:
+    image: ghcr.io/dcbexter/newstockscanner-backend:${VERSION:-latest}
     build:
       context: ./backend
       dockerfile: Dockerfile.prod
@@ -63,6 +66,7 @@ services:
 
   # Scraper Service: Periodically scrapes websites for new stock listings
   scraper_service:
+    image: ghcr.io/dcbexter/newstockscanner-backend:${VERSION:-latest}
     build:
       context: ./backend
       dockerfile: Dockerfile.prod

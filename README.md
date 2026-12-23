@@ -120,12 +120,21 @@ The production environment is optimized for performance and security:
 - Optimized Docker images
 - Non-root users for services
 
-To start the application in production mode:
+To start the application with the published images, without building anything:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+**Updating:** run `git pull`, then the same two commands. Set `VERSION=1.0.0` in `.env` to stay on a fixed [release](https://github.com/DcBexter/newstockscanner/releases). Pushing a tag such as `v1.0.0` builds and publishes the images.
+
+To build the images from your own checkout instead:
 
 ```bash
 ./start-prod.bat  # On Windows
 # or
-docker-compose up --build  # On any platform
+docker compose up --build  # On any platform
 ```
 
 The production frontend will be available at `http://localhost:80`.
