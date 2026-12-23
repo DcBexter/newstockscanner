@@ -98,8 +98,11 @@ class StandardFormatter(logging.Formatter):
         request_id = get_request_id()
         request_id_str = f"[{request_id}]" if request_id else ""
 
+        # Messages can contain request parameters: escape line breaks so nobody can forge log lines
+        message = record.getMessage().replace("\r", "\\r").replace("\n", "\\n")
+
         # Format: timestamp [service] [request_id] level [module:line] message
-        log_line = f"{timestamp} [{self.service_name}] {request_id_str} {record.levelname} [{record.name}:{record.lineno}] {record.getMessage()}"
+        log_line = f"{timestamp} [{self.service_name}] {request_id_str} {record.levelname} [{record.name}:{record.lineno}] {message}"
 
         # Add exception info if available
         if record.exc_info:
