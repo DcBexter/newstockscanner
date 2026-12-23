@@ -1,6 +1,6 @@
 import type { PaletteMode } from '@mui/material';
 import { DarkMode, LightMode, Visibility, VisibilityOff } from '@mui/icons-material';
-import { Box, Button, Container, IconButton, Paper, Stack, Tooltip, Typography, useTheme } from '@mui/material';
+import { Box, Button, Container, IconButton, Paper, Stack, Tooltip, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { EXCHANGE_CODES } from '../constants/exchanges';
 import { useAppContext } from '../context/useAppContext';
@@ -20,7 +20,6 @@ interface DashboardProps {
 
 export default function Dashboard({ toggleColorMode, currentTheme }: DashboardProps) {
   const { state, dispatch, actions } = useAppContext();
-  const theme = useTheme();
 
   // Use useCallback to memoize the onChange handlers
   const handleExchangeChange = useCallback((value: string) => {
@@ -90,12 +89,6 @@ export default function Dashboard({ toggleColorMode, currentTheme }: DashboardPr
             style={{
               height: '50px',
               width: 'auto',
-              padding: '3px',
-              background:
-                theme.palette.mode === 'dark'
-                  ? 'rgba(255,255,255,0.1)'
-                  : 'rgba(0,0,0,0.03)',
-              borderRadius: '4px',
             }}
           />
           <Typography variant="h4" component="h1" fontWeight="bold">

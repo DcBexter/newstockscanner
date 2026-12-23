@@ -1,4 +1,4 @@
-<h1 align="center">New Stock Scanner</h1>
+<h1 align="center"><img src="assets/logo.png" alt="New Stock Scanner" width="800"></h1>
 
 <p align="center">
 <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/DcBexter/newstockscanner?label=Version" alt="Version"></a>
