@@ -118,7 +118,9 @@ function App() {
   );
 
   const toggleColorMode = () => {
-    setMode(prevMode => (prevMode === 'light' ? 'dark' : 'light'));
+    setMode(prevMode => (prevMode === 'light'
+      ? 'dark'
+      : 'light'));
   };
 
   return (

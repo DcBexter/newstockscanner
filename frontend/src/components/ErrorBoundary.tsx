@@ -129,7 +129,14 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
           An error occurred in this part of the application. Try refreshing the page or contact support if the problem persists.
         </Typography>
         {import.meta.env.DEV && this.state.error && (
-          <Box sx={{ mt: SPACING.md, p: SPACING.md, backgroundColor: COLORS.grey[200], borderRadius: 1, overflow: 'auto' }}>
+          <Box sx={{
+            mt: SPACING.md,
+            p: SPACING.md,
+            backgroundColor: COLORS.grey[200],
+            borderRadius: 1,
+            overflow: 'auto',
+          }}
+          >
             <Typography variant="subtitle2" fontFamily="monospace">
               {this.state.error.toString()}
             </Typography>

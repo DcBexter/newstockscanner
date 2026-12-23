@@ -81,7 +81,9 @@ export default function ScanButton({ exchangeCode, isSelected }: ScanButtonProps
       startIcon={<Refresh />}
       size="large"
     >
-      {isScanning ? 'Scanning...' : `SCAN ${exchangeCode}`}
+      {isScanning
+        ? 'Scanning...'
+        : `SCAN ${exchangeCode}`}
     </Button>
   );
 }

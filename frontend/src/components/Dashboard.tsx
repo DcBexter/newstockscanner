@@ -92,7 +92,9 @@ export default function Dashboard({ toggleColorMode, currentTheme }: DashboardPr
               width: 'auto',
               padding: '3px',
               background:
-                theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.03)',
+                theme.palette.mode === 'dark'
+                  ? 'rgba(255,255,255,0.1)'
+                  : 'rgba(0,0,0,0.03)',
               borderRadius: '4px',
             }}
           />
@@ -103,9 +105,14 @@ export default function Dashboard({ toggleColorMode, currentTheme }: DashboardPr
         <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
           <NotificationSection />
 
-          <Tooltip title={`Switch to ${currentTheme === 'dark' ? 'light' : 'dark'} mode`}>
+          <Tooltip title={`Switch to ${currentTheme === 'dark'
+            ? 'light'
+            : 'dark'} mode`}
+          >
             <IconButton onClick={toggleColorMode} color="primary">
-              {currentTheme === 'dark' ? <LightMode /> : <DarkMode />}
+              {currentTheme === 'dark'
+                ? <LightMode />
+                : <DarkMode />}
             </IconButton>
           </Tooltip>
 
@@ -118,7 +125,13 @@ export default function Dashboard({ toggleColorMode, currentTheme }: DashboardPr
       {/* Notification handling moved to NotificationSection component */}
 
       {error !== undefined && error !== null && error !== '' && (
-        <Paper sx={{ p: 2, mb: 3, bgcolor: 'error.light', color: 'error.contrastText' }}>
+        <Paper sx={{
+          p: 2,
+          mb: 3,
+          bgcolor: 'error.light',
+          color: 'error.contrastText',
+        }}
+        >
           <Typography fontWeight="medium">{error}</Typography>
         </Paper>
       )}
@@ -160,7 +173,9 @@ export default function Dashboard({ toggleColorMode, currentTheme }: DashboardPr
                 color="primary"
                 onClick={() => dispatch(actions.toggleStatistics())}
                 sx={{ height: '56px' }}
-                startIcon={showStatistics ? <VisibilityOff /> : <Visibility />}
+                startIcon={showStatistics
+                  ? <VisibilityOff />
+                  : <Visibility />}
               >
                 {showStatistics ? 'Hide Statistics' : 'Show Statistics'}
               </Button>
@@ -172,7 +187,10 @@ export default function Dashboard({ toggleColorMode, currentTheme }: DashboardPr
         {showStatistics && (
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
             {/* Stats */}
-            <Box sx={{ width: { xs: '100%', md: '25%' } }}>
+            <Box sx={{
+              width: { xs: '100%', md: '25%' },
+            }}
+            >
               <Paper sx={paperStyle}>
                 <Typography variant="h6" gutterBottom color="primary" fontWeight="bold">
                   Listings Statistics by Exchange
@@ -196,7 +214,10 @@ export default function Dashboard({ toggleColorMode, currentTheme }: DashboardPr
             </Box>
 
             {/* Chart */}
-            <Box sx={{ width: { xs: '100%', md: '75%' } }}>
+            <Box sx={{
+              width: { xs: '100%', md: '75%' },
+            }}
+            >
               <Paper sx={paperStyle}>
                 <Typography variant="h6" gutterBottom color="primary" fontWeight="bold">
                   Daily Listing Activity Trend
@@ -211,7 +232,12 @@ export default function Dashboard({ toggleColorMode, currentTheme }: DashboardPr
         <Box>
           <Paper sx={{ p: 3, boxShadow: 3 }}>
             <Box
-              sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}
+              sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                mb: 2,
+              }}
             >
               <Typography variant="h6" color="primary" fontWeight="bold">
                 {isPaginationMode

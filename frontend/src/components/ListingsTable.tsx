@@ -51,7 +51,9 @@ export default function ListingsTable({ data, isLoading }: ListingsTableProps) {
   // Memoize filtered data based on searchTerm and data
   const filteredData = useMemo(() => {
     // Ensure data is an array
-    const dataArray = Array.isArray(data) ? data : [];
+    const dataArray = Array.isArray(data)
+      ? data
+      : [];
 
     // If search term is empty, return all data
     if (!searchTerm.trim()) {
@@ -87,7 +89,9 @@ export default function ListingsTable({ data, isLoading }: ListingsTableProps) {
       return filteredData ?? [];
 
     // Ensure filteredData is an array before spreading
-    const dataToSort = Array.isArray(filteredData) ? filteredData : [];
+    const dataToSort = Array.isArray(filteredData)
+      ? filteredData
+      : [];
     return [...dataToSort].sort((a, b) => {
       const aValue = a[sortField];
       const bValue = b[sortField];
@@ -101,14 +105,26 @@ export default function ListingsTable({ data, isLoading }: ListingsTableProps) {
 
       // Handle numeric values
       if (aValue !== undefined && bValue !== undefined) {
-        return sortDirection === 'asc' ? (aValue > bValue ? 1 : -1) : bValue > aValue ? 1 : -1;
+        return sortDirection === 'asc'
+          ? (aValue > bValue
+              ? 1
+              : -1)
+          : bValue > aValue
+            ? 1
+            : -1;
       }
 
       // Handle undefined values
-      if (aValue === undefined)
-        return sortDirection === 'asc' ? -1 : 1;
-      if (bValue === undefined)
-        return sortDirection === 'asc' ? 1 : -1;
+      if (aValue === undefined) {
+        return sortDirection === 'asc'
+          ? -1
+          : 1;
+      }
+      if (bValue === undefined) {
+        return sortDirection === 'asc'
+          ? 1
+          : -1;
+      }
 
       // Fallback
       return 0;
@@ -159,12 +175,18 @@ export default function ListingsTable({ data, isLoading }: ListingsTableProps) {
         <Table>
           <TableHead>
             <TableRow
-              sx={{ backgroundColor: theme.palette.mode === 'dark' ? '#1e1e1e' : '#f5f5f5' }}
+              sx={{
+                backgroundColor: theme.palette.mode === 'dark'
+                  ? '#1e1e1e'
+                  : '#f5f5f5',
+              }}
             >
               <TableCell>
                 <TableSortLabel
                   active={sortField === 'name'}
-                  direction={sortField === 'name' ? sortDirection : 'asc'}
+                  direction={sortField === 'name'
+                    ? sortDirection
+                    : 'asc'}
                   onClick={() => handleSort('name')}
                   sx={{ fontWeight: 'bold' }}
                 >
@@ -174,7 +196,9 @@ export default function ListingsTable({ data, isLoading }: ListingsTableProps) {
               <TableCell>
                 <TableSortLabel
                   active={sortField === 'symbol'}
-                  direction={sortField === 'symbol' ? sortDirection : 'asc'}
+                  direction={sortField === 'symbol'
+                    ? sortDirection
+                    : 'asc'}
                   onClick={() => handleSort('symbol')}
                   sx={{ fontWeight: 'bold' }}
                 >
@@ -184,7 +208,9 @@ export default function ListingsTable({ data, isLoading }: ListingsTableProps) {
               <TableCell>
                 <TableSortLabel
                   active={sortField === 'exchange_code'}
-                  direction={sortField === 'exchange_code' ? sortDirection : 'asc'}
+                  direction={sortField === 'exchange_code'
+                    ? sortDirection
+                    : 'asc'}
                   onClick={() => handleSort('exchange_code')}
                   sx={{ fontWeight: 'bold' }}
                 >
@@ -195,7 +221,9 @@ export default function ListingsTable({ data, isLoading }: ListingsTableProps) {
               <TableCell>
                 <TableSortLabel
                   active={sortField === 'listing_date'}
-                  direction={sortField === 'listing_date' ? sortDirection : 'asc'}
+                  direction={sortField === 'listing_date'
+                    ? sortDirection
+                    : 'asc'}
                   onClick={() => handleSort('listing_date')}
                   sx={{ fontWeight: 'bold' }}
                 >
@@ -205,7 +233,9 @@ export default function ListingsTable({ data, isLoading }: ListingsTableProps) {
               <TableCell align="right">
                 <TableSortLabel
                   active={sortField === 'lot_size'}
-                  direction={sortField === 'lot_size' ? sortDirection : 'asc'}
+                  direction={sortField === 'lot_size'
+                    ? sortDirection
+                    : 'asc'}
                   onClick={() => handleSort('lot_size')}
                   sx={{ fontWeight: 'bold' }}
                 >
@@ -281,7 +311,9 @@ export default function ListingsTable({ data, isLoading }: ListingsTableProps) {
                       </TableCell>
                       <TableCell>
                         <Chip
-                          label={listing.exchange_code !== undefined && listing.exchange_code !== null && listing.exchange_code !== '' ? listing.exchange_code : 'Unknown'}
+                          label={listing.exchange_code !== undefined && listing.exchange_code !== null && listing.exchange_code !== ''
+                            ? listing.exchange_code
+                            : 'Unknown'}
                           size="small"
                           variant="outlined"
                           sx={{
@@ -306,7 +338,9 @@ export default function ListingsTable({ data, isLoading }: ListingsTableProps) {
                         />
                       </TableCell>
                       <TableCell>
-                        {listing.listing_date ? dayjs(listing.listing_date).format('ll') : 'N/A'}
+                        {listing.listing_date
+                          ? dayjs(listing.listing_date).format('ll')
+                          : 'N/A'}
                       </TableCell>
                       <TableCell align="right">{listing.lot_size || 'N/A'}</TableCell>
                       <TableCell>
