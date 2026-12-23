@@ -110,7 +110,7 @@ class NotificationService:
             logger.info(f"Fallback: Saved {len(listings)} notifications to {filename}")
             return True
         except Exception as e:
-            logger.error(f"Fallback notification failed: {str(e)}")
+            logger.exception(f"Fallback notification failed: {str(e)}")
             return False
 
     async def _handle_fallback(self, listings: List[Dict[str, Any]]) -> bool:

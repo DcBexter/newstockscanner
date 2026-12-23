@@ -132,7 +132,7 @@ async def health_check(db: AsyncSession = Depends(get_db)):
         # Simple database query to verify connection
         await db.execute(text("SELECT 1"))
     except Exception as e:
-        logger.error(f"Database health check failed: {str(e)}")
+        logger.exception(f"Database health check failed: {str(e)}")
         db_status = "error: unable to connect to the database"
 
     # Check Telegram configuration
@@ -167,7 +167,7 @@ async def send_notification(
         logger.info(f"Notification queued for background processing: {message.title}")
         return {"status": "processing", "message": "Notification is being sent in the background"}
     except Exception as e:
-        logger.error(f"Failed to queue notification: {str(e)}", exc_info=True)
+        logger.exception(f"Failed to queue notification: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Failed to send notification: {str(e)}")
 
 
@@ -191,7 +191,7 @@ async def notify_new_listings(
         logger.info(f"Listing notifications queued for background processing: {len(listings)} listings")
         return {"status": "processing", "message": f"Processing notifications for {len(listings)} listings"}
     except Exception as e:
-        logger.error(f"Failed to queue listing notifications: {str(e)}", exc_info=True)
+        logger.exception(f"Failed to queue listing notifications: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Failed to process notifications: {str(e)}")
 
 
@@ -209,7 +209,7 @@ async def get_notification_logs(status: Optional[str] = None, days: Optional[int
             ]
         }
     except DatabaseError as e:
-        logger.error(f"Failed to retrieve notification logs: {str(e)}", exc_info=True)
+        logger.exception(f"Failed to retrieve notification logs: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
 
 
@@ -234,7 +234,7 @@ async def send_notification_background(service: NotificationService, message: No
             metrics.counter("notifications_sent_total").labels(notifier_type).inc()
 
     except Exception as e:
-        logger.error(f"Error in background notification: {str(e)}", exc_info=True)
+        logger.exception(f"Error in background notification: {str(e)}", exc_info=True)
 
         # Record error metrics if enabled
         if METRICS_ENABLED:
@@ -271,7 +271,7 @@ async def notify_listings_background(service: NotificationService, listings: Lis
             metrics.counter("notifications_sent_total").labels(notifier_type).inc(len(listings))
 
     except Exception as e:
-        logger.error(f"Error in background listing notification: {str(e)}", exc_info=True)
+        logger.exception(f"Error in background listing notification: {str(e)}", exc_info=True)
 
         # Record error metrics if enabled
         if METRICS_ENABLED:
@@ -291,4 +291,4 @@ async def notify_listings_background(service: NotificationService, listings: Lis
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("app:app", host="0.0.0.0", port=8001, reload=True)
+    uvicorn.run("app:app", host="127.0.0.1", port=8001, reload=True)

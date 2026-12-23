@@ -117,10 +117,10 @@ class DatabaseService:
             except Exception as e:
                 # Rollback transaction on error
                 await db.rollback()
-                logger.error(f"Error processing exchange {exchange_code}: {str(e)}")
+                logger.exception(f"Error processing exchange {exchange_code}: {str(e)}")
                 return None
         except Exception as e:
-            logger.error(f"Transaction setup error for exchange {exchange_code}: {str(e)}")
+            logger.exception(f"Transaction setup error for exchange {exchange_code}: {str(e)}")
             return None
 
     async def _process_single_listing(
@@ -240,7 +240,7 @@ class DatabaseService:
                 await self.db_helper.execute_db_operation(process_exchange_wrapper)
 
             except Exception as e:
-                logger.error(f"Error setting up exchange {exchange_code}: {str(e)}")
+                logger.exception(f"Error setting up exchange {exchange_code}: {str(e)}")
 
         # Step 2: Process all listings in a single transaction
         try:
@@ -277,7 +277,7 @@ class DatabaseService:
                 except Exception as e:
                     # Ensure transaction is rolled back
                     await db.rollback()
-                    logger.error(f"Transaction error: {type(e).__name__}: {str(e)}")
+                    logger.exception(f"Transaction error: {type(e).__name__}: {str(e)}")
                     # Return empty results if database error occurs
                     return {"saved_count": 0, "total": len(listings), "new_listings": []}
 
@@ -285,5 +285,5 @@ class DatabaseService:
             return await self.db_helper.execute_db_operation(process_listings)
 
         except Exception as e:
-            logger.error(f"Error processing listings: {str(e)}")
+            logger.exception(f"Error processing listings: {str(e)}")
             return {"saved_count": 0, "total": len(listings), "new_listings": []}

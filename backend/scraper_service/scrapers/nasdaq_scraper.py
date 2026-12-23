@@ -35,7 +35,7 @@ class NasdaqScraper(BaseScraper):
 
     async def scrape(self) -> ScrapingResult:
         """Scrape NASDAQ IPO listings using API endpoints with HTML fallback."""
-        self.logger.info(f"Starting NASDAQ IPO scraping")
+        self.logger.info("Starting NASDAQ IPO scraping")
 
         try:
             # Try primary API endpoint first
@@ -209,7 +209,7 @@ class NasdaqScraper(BaseScraper):
             self.logger.error(f"HTML scraping fallback also failed: {type(html_err).__name__}")
             return ScrapingResult(
                 success=False,
-                message=f"Error scraping NASDAQ: All scraping methods failed",
+                message="Error scraping NASDAQ: All scraping methods failed",
                 data=[],
             )
 

@@ -50,7 +50,7 @@ class NotificationService:
             notifier = self._get_notifier(notifier_type)
 
             # Create a summary message for logging
-            summary_title = f"New Stock Listings Summary"
+            summary_title = "New Stock Listings Summary"
             summary_body = f"Found {len(listings)} new stock listings."
             summary_message = NotificationMessage(
                 title=summary_title, body=summary_body, metadata={"type": "summary", "listings_count": len(listings)}

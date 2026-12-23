@@ -196,7 +196,7 @@ async def health_check(db: AsyncSession = Depends(get_db)):
         await db.execute(text("SELECT 1"))
         db_status = "connected"
     except Exception as e:
-        logger.error(f"Database connection error: {str(e)}", exc_info=True)
+        logger.exception(f"Database connection error: {str(e)}", exc_info=True)
         db_status = "error"
 
     return {"status": "ok", "api_version": "0.1.0", "database": db_status}
@@ -250,4 +250,4 @@ app.include_router(router, prefix="/api/v1")
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=8000)

@@ -88,6 +88,6 @@ async def close_db() -> None:
                             except Exception:
                                 pass
                 except Exception as e:
-                    logger.error(f"Error closing connections: {e}", exc_info=True)
+                    logger.exception(f"Error closing connections: {e}", exc_info=True)
         # Clear the engines dictionary
         _engines.clear()

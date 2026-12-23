@@ -145,7 +145,7 @@ class StockScanner:
                             if result and result.success:
                                 await scraper.set_last_scrape_time(name)
                     except Exception as session_err:
-                        logger.error(f"Error managing session for {name}: {str(session_err)}")
+                        logger.exception(f"Error managing session for {name}: {str(session_err)}")
                         if attempt < self.MAX_RETRIES - 1:
                             logger.warning(f"Session error for {name}. Retrying in {self.RETRY_DELAY} seconds...")
                             await asyncio.sleep(self.RETRY_DELAY)
@@ -171,7 +171,7 @@ class StockScanner:
                         logger.error(f"Failed to scan {name} after {self.MAX_RETRIES} attempts")
 
                 except Exception as e:
-                    logger.error(f"Error scraping {name}: {str(e)}")
+                    logger.exception(f"Error scraping {name}: {str(e)}")
                     if attempt < self.MAX_RETRIES - 1:
                         await asyncio.sleep(self.RETRY_DELAY)
 
@@ -292,7 +292,7 @@ class StockScanner:
                 try:
                     unnotified_listings = await service.get_unnotified_listings()
                 except Exception as exc:
-                    logger.error(f"Failed to get unnotified listings: {str(exc)}")
+                    logger.exception(f"Failed to get unnotified listings: {str(exc)}")
                     return 0
 
                 if not unnotified_listings:
@@ -333,7 +333,7 @@ class StockScanner:
             return await self.db_helper.execute_db_operation(get_and_process_unnotified)
 
         except Exception as e:
-            logger.error(f"Error checking unnotified listings: {str(e)}")
+            logger.exception(f"Error checking unnotified listings: {str(e)}")
             return 0
 
 
@@ -359,7 +359,7 @@ async def start_continuous_scanning_loop():
             await asyncio.sleep(interval_minutes * 60)
 
         except Exception as e:
-            logger.error(f"Error in scanning loop: {str(e)}")
+            logger.exception(f"Error in scanning loop: {str(e)}")
             await asyncio.sleep(60)  # Wait a minute before retrying
         except KeyboardInterrupt:
             logger.info("Scanner stopped by user")
@@ -385,7 +385,7 @@ if __name__ == "__main__":
             try:
                 loop.run_until_complete(asyncio.gather(*pending, return_exceptions=True))
             except Exception as ex:
-                logger.error(f"Error during cleanup: {str(ex)}")
+                logger.exception(f"Error during cleanup: {str(ex)}")
 
         # Close the loop
         loop.close()
