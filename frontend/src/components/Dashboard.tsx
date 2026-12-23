@@ -85,14 +85,14 @@ export default function Dashboard({ toggleColorMode, currentTheme }: DashboardPr
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <img
             src="/logo.png"
-            alt="New Listings Monitor Logo"
+            alt="New Stock Scanner logo"
             style={{
               height: '50px',
               width: 'auto',
             }}
           />
           <Typography variant="h4" component="h1" fontWeight="bold">
-            Financial Listings Monitor
+            New Stock Scanner
           </Typography>
         </Box>
         <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
