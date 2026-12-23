@@ -107,7 +107,7 @@ def execute_coroutine_in_thread(coroutine):
             loop.run_until_complete(main_task)
 
         except Exception as e:
-            logger.error(f"Error in background task: {e}", exc_info=True)
+            logger.exception(f"Error in background task: {e}", exc_info=True)
         finally:
             # Record the thread ID for logging
             thread_id = threading.get_ident()
@@ -162,7 +162,7 @@ def execute_coroutine_in_thread(coroutine):
                 except Exception:
                     pass
             except Exception as e:
-                logger.error(f"Error during cleanup: {e}", exc_info=True)
+                logger.exception(f"Error during cleanup: {e}", exc_info=True)
             finally:
                 # Stop the loop before closing it
                 try:
@@ -231,7 +231,7 @@ async def scan(
                 metrics.counter("scraper_listings_found_total").labels(exchange_name).inc(listings_count)
 
         except Exception as e:
-            logger.error(f"Error during scan: {e}", exc_info=True)
+            logger.exception(f"Error during scan: {e}", exc_info=True)
 
             # Record error metrics if enabled
             if METRICS_ENABLED:
@@ -254,7 +254,7 @@ async def scan(
                     elif hasattr(scanner, "close") and callable(scanner.close):
                         await scanner.close()
                 except Exception as cleanup_error:
-                    logger.error(f"Error during scanner cleanup: {cleanup_error}", exc_info=True)
+                    logger.exception(f"Error during scanner cleanup: {cleanup_error}", exc_info=True)
 
     # Run the scan in a dedicated thread with its own event loop
     execute_coroutine_in_thread(isolated_scan())
@@ -285,7 +285,7 @@ async def health_check(db: AsyncSession = Depends(get_db)) -> Dict[str, Any]:
         # Simple database query to verify connection
         await db.execute(text("SELECT 1"))
     except Exception as e:
-        logger.error(f"Database health check failed: {str(e)}")
+        logger.exception(f"Database health check failed: {str(e)}")
         db_status = "error: unable to connect to the database"
 
     # Check if scrapers are available
@@ -296,7 +296,7 @@ async def health_check(db: AsyncSession = Depends(get_db)) -> Dict[str, Any]:
             scraper_instance = scraper_class()
             scrapers_status[name] = "available"
         except Exception as e:
-            logger.error(f"Scraper {name} health check failed: {str(e)}")
+            logger.exception(f"Scraper {name} health check failed: {str(e)}")
             scrapers_status[name] = "error: scraper unavailable"
 
     # Overall status is healthy only if all dependencies are working

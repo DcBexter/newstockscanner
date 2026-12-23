@@ -75,7 +75,7 @@ class Metrics:
                 self._counters[name] = Counter(name, description, labels or [])
             except ValueError as e:
                 # If the metric already exists in the registry, try to get it
-                if f"Duplicated timeseries in CollectorRegistry" in str(e):
+                if "Duplicated timeseries in CollectorRegistry" in str(e):
                     # For existing metrics, we can use the existing metric from the registry
                     from prometheus_client import REGISTRY
 
@@ -110,7 +110,7 @@ class Metrics:
                     self._histograms[name] = Histogram(name, description, labels or [])
             except ValueError as e:
                 # If the metric already exists in the registry, try to get it
-                if f"Duplicated timeseries in CollectorRegistry" in str(e):
+                if "Duplicated timeseries in CollectorRegistry" in str(e):
                     # For existing metrics, we can use the existing metric from the registry
                     from prometheus_client import REGISTRY
 
@@ -175,7 +175,7 @@ class Metrics:
                 self._summaries[name] = Summary(name, description, labels or [])
             except ValueError as e:
                 # If the metric already exists in the registry, try to get it
-                if f"Duplicated timeseries in CollectorRegistry" in str(e):
+                if "Duplicated timeseries in CollectorRegistry" in str(e):
                     # For existing metrics, we can use the existing metric from the registry
                     from prometheus_client import REGISTRY
 

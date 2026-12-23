@@ -29,7 +29,7 @@ def start_scheduler():
     try:
         loop.run_until_complete(start_continuous_scanning_loop())
     except Exception as e:
-        logger.error(f"Error in scheduler: {e}")
+        logger.exception(f"Error in scheduler: {e}")
     finally:
         loop.close()
 
@@ -52,7 +52,7 @@ def process_unnotified_listings():
         else:
             logger.info("No unnotified listings found")
     except Exception as e:
-        logger.error(f"Error checking unnotified listings: {e}")
+        logger.exception(f"Error checking unnotified listings: {e}")
     finally:
         try:
             pending = asyncio.all_tasks(loop=loop)

@@ -235,7 +235,7 @@ class BaseScraper(ABC):
     @staticmethod
     def _get_cache_key(url: str) -> str:
         """Generate a cache key for a URL."""
-        return hashlib.md5(url.encode()).hexdigest()
+        return hashlib.sha256(url.encode()).hexdigest()
 
     async def _cache_response(self, url: str, content: str) -> None:
         """Cache a successful response."""

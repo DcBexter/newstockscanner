@@ -51,7 +51,7 @@ def handle_route_errors(operation_name: str):
                 raise HTTPException(status_code=400, detail=f"Validation error: {str(e)}")
             except Exception as e:
                 # Log unexpected errors and return a generic message
-                logger.error(f"Unexpected error in {operation_name}: {str(e)}", exc_info=True)
+                logger.exception(f"Unexpected error in {operation_name}: {str(e)}", exc_info=True)
                 raise HTTPException(status_code=500, detail=f"An unexpected error occurred while {operation_name}")
 
         return wrapper

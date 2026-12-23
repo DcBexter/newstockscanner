@@ -191,7 +191,7 @@ async def get_listings(
         # Log unexpected errors and return a generic message
         import logging
 
-        logging.error(f"Unexpected error in get_listings: {str(e)}")
+        logging.exception(f"Unexpected error in get_listings: {str(e)}")
         raise HTTPException(status_code=500, detail="An unexpected error occurred while retrieving listings")
 
 
@@ -259,5 +259,5 @@ async def create_listing(listing: ListingCreate, db: AsyncSession = Depends(get_
         # Log unexpected errors and return a generic message
         import logging
 
-        logging.error(f"Unexpected error in create_listing: {str(e)}")
+        logging.exception(f"Unexpected error in create_listing: {str(e)}")
         raise HTTPException(status_code=500, detail="An unexpected error occurred while creating the listing")
