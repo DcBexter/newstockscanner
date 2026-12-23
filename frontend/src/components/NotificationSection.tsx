@@ -52,7 +52,9 @@ export default function NotificationSection() {
       {/* Notification Icons */}
       {hasNewListings && (
         <Tooltip
-          title={`${newListingsCount} new listing${newListingsCount > 1 ? 's' : ''} detected`}
+          title={`${newListingsCount} new listing${newListingsCount > 1
+            ? 's'
+            : ''} detected`}
         >
           <Badge badgeContent={newListingsCount} color="error" overlap="circular">
             <IconButton color="primary" onClick={acknowledgeNewListings}>
@@ -86,7 +88,9 @@ export default function NotificationSection() {
           {newListingsCount}
           {' '}
           new listing
-          {newListingsCount > 1 ? 's' : ''}
+          {newListingsCount > 1
+            ? 's'
+            : ''}
           {' '}
           detected!
         </Alert>

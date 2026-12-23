@@ -34,7 +34,9 @@ const CACHE_TTL = CACHE_SETTINGS.TTL;
 
 // Helper to get cache key
 function getCacheKey(endpoint: string, params?: Record<string, unknown>): string {
-  const paramsString = params ? JSON.stringify(params) : '';
+  const paramsString = params
+    ? JSON.stringify(params)
+    : '';
   return `${endpoint}:${paramsString}`;
 }
 
@@ -166,7 +168,9 @@ export const api = {
   triggerScrape: async (exchange?: string): Promise<unknown> => {
     // Explicitly type the response to avoid unsafe assignment
     const response: { data: unknown; } = await axios.post(`${API_URL}/${API_ENDPOINTS.SCRAPE}/`, null, {
-      params: exchange !== undefined && exchange !== null && exchange !== '' ? { exchange } : undefined,
+      params: exchange !== undefined && exchange !== null && exchange !== ''
+        ? { exchange }
+        : undefined,
     });
     return response.data;
   },

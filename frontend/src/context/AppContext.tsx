@@ -161,7 +161,9 @@ function useListingPolling(state: AppState, dispatch: React.Dispatch<AppAction>)
         if (Notification.permission === 'granted') {
           // Use void to indicate intentional non-use of the notification object
           void new Notification('New Financial Listings', {
-            body: `${newCount} new listing${newCount > 1 ? 's' : ''} detected!`,
+            body: `${newCount} new listing${newCount > 1
+              ? 's'
+              : ''} detected!`,
             icon: '/logo.png',
           });
         }

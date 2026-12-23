@@ -122,37 +122,73 @@ export default function MonthPagination({
           sx={{ height: '56px' }}
         >
           <MenuItem value={0}>
-            <Box sx={{ display: 'inline-flex', position: 'relative', top: '2px', mr: 1 }}>
+            <Box sx={{
+              display: 'inline-flex',
+              position: 'relative',
+              top: '2px',
+              mr: 1,
+            }}
+            >
               <CalendarMonth fontSize="small" />
             </Box>
             Monthly View
           </MenuItem>
           <MenuItem value={7}>
-            <Box sx={{ display: 'inline-flex', position: 'relative', top: '2px', mr: 1 }}>
+            <Box sx={{
+              display: 'inline-flex',
+              position: 'relative',
+              top: '2px',
+              mr: 1,
+            }}
+            >
               <Today fontSize="small" />
             </Box>
             Last 7 Days
           </MenuItem>
           <MenuItem value={14}>
-            <Box sx={{ display: 'inline-flex', position: 'relative', top: '2px', mr: 1 }}>
+            <Box sx={{
+              display: 'inline-flex',
+              position: 'relative',
+              top: '2px',
+              mr: 1,
+            }}
+            >
               <Today fontSize="small" />
             </Box>
             Last 14 Days
           </MenuItem>
           <MenuItem value={30}>
-            <Box sx={{ display: 'inline-flex', position: 'relative', top: '2px', mr: 1 }}>
+            <Box sx={{
+              display: 'inline-flex',
+              position: 'relative',
+              top: '2px',
+              mr: 1,
+            }}
+            >
               <Today fontSize="small" />
             </Box>
             Last 30 Days
           </MenuItem>
           <MenuItem value={60}>
-            <Box sx={{ display: 'inline-flex', position: 'relative', top: '2px', mr: 1 }}>
+            <Box sx={{
+              display: 'inline-flex',
+              position: 'relative',
+              top: '2px',
+              mr: 1,
+            }}
+            >
               <Today fontSize="small" />
             </Box>
             Last 60 Days
           </MenuItem>
           <MenuItem value={90}>
-            <Box sx={{ display: 'inline-flex', position: 'relative', top: '2px', mr: 1 }}>
+            <Box sx={{
+              display: 'inline-flex',
+              position: 'relative',
+              top: '2px',
+              mr: 1,
+            }}
+            >
               <Today fontSize="small" />
             </Box>
             Last 90 Days
@@ -166,7 +202,9 @@ export default function MonthPagination({
           display: 'inline-flex',
           alignItems: 'center',
           border: `1px solid ${
-            theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.23)' : 'rgba(0, 0, 0, 0.23)'
+            theme.palette.mode === 'dark'
+              ? 'rgba(255, 255, 255, 0.23)'
+              : 'rgba(0, 0, 0, 0.23)'
           }`,
           borderRadius: '4px',
           boxSizing: 'border-box',
@@ -200,17 +238,23 @@ export default function MonthPagination({
           onClick={handleCurrentMonth}
           sx={{
             'borderLeft': `1px solid ${
-              theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.23)' : 'rgba(0, 0, 0, 0.23)'
+              theme.palette.mode === 'dark'
+                ? 'rgba(255, 255, 255, 0.23)'
+                : 'rgba(0, 0, 0, 0.23)'
             }`,
             'borderRight': `1px solid ${
-              theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.23)' : 'rgba(0, 0, 0, 0.23)'
+              theme.palette.mode === 'dark'
+                ? 'rgba(255, 255, 255, 0.23)'
+                : 'rgba(0, 0, 0, 0.23)'
             }`,
             'borderRadius': 0,
             'height': '56px',
             'padding': '0 16px',
             'minWidth': '140px',
             'fontWeight': 'bold',
-            'color': theme.palette.mode === 'dark' ? '#1db954' : '#2e7d32',
+            'color': theme.palette.mode === 'dark'
+              ? '#1db954'
+              : '#2e7d32',
             '&:hover': {
               backgroundColor: 'rgba(0, 0, 0, 0.04)',
             },
