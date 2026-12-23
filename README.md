@@ -1,13 +1,16 @@
-# New Stock Scanner
+<h1 align="center">New Stock Scanner</h1>
 
-[![Version](https://img.shields.io/github/v/release/DcBexter/newstockscanner?label=Version)](../../releases/latest)
-[![Tests](https://img.shields.io/github/actions/workflow/status/DcBexter/newstockscanner/test-backend.yml?branch=master&label=Tests)](../../actions/workflows/test-backend.yml)
-[![Security](https://img.shields.io/github/actions/workflow/status/DcBexter/newstockscanner/codeql.yml?branch=master&label=Security)](../../actions/workflows/codeql.yml)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/DcBexter)
+<p align="center">
+<a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/DcBexter/newstockscanner?label=Version" alt="Version"></a>
+<a href="../../actions/workflows/test-backend.yml"><img src="https://img.shields.io/github/actions/workflow/status/DcBexter/newstockscanner/test-backend.yml?branch=master&amp;label=Tests" alt="Tests"></a>
+<a href="../../actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/DcBexter/newstockscanner/codeql.yml?branch=master&amp;label=Security" alt="Security"></a>
+<a href="https://ko-fi.com/DcBexter"><img src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&amp;logoColor=white" alt="Ko-fi"></a>
+</p>
 
-**Finds new stock listings in Frankfurt, Hong Kong and on NASDAQ and tells you on Telegram**
+<p align="center"><b>Finds new stock listings in Frankfurt, Hong Kong and on NASDAQ and tells you on Telegram</b><br>
+Runs on your own computer or server</p>
 
-Runs on your own computer or server. You see all listings in the browser.
+You see all listings in the browser.
 
 ## Install
 
