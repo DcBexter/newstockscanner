@@ -25,7 +25,7 @@ You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), or D
 
 5. Open [localhost](http://localhost) in your browser.
 
-**Updates:** Run the two commands again. Your data is kept.
+**Updates:** Download the ZIP of the new release, extract it over the files in your existing folder and run the two commands again. Keep the folder name, otherwise Docker starts with an empty database. Your `.env` file and your data are kept.
 
 **Stop:** `docker compose down`
 
