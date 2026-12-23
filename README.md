@@ -1,6 +1,6 @@
 # Stock Scanner Application
 
-[![Build](https://img.shields.io/github/actions/workflow/status/DcBexter/newstockscanner/test-backend.yml?branch=master&label=Build)](../../actions/workflows/test-backend.yml)
+[![Tests](https://img.shields.io/github/actions/workflow/status/DcBexter/newstockscanner/test-backend.yml?branch=master&label=Tests)](../../actions/workflows/test-backend.yml)
 [![Security](https://img.shields.io/github/actions/workflow/status/DcBexter/newstockscanner/codeql.yml?branch=master&label=Security)](../../actions/workflows/codeql.yml)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/DcBexter)
 
