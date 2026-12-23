@@ -7,6 +7,11 @@
   "rebaseWhen": "behind-base-branch",
   "packageRules": [
     {
+      "description": "One PR for all non-major updates to save CI runs",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+      "groupName": "non-major updates"
+    },
+    {
       "description": "Keep Vite and its React plugin compatible across all update types",
       "matchPackageNames": ["vite", "@vitejs/plugin-react"],
       "groupName": "Vite toolchain",
@@ -34,6 +39,18 @@
       "separateMajorMinor": false
     }
   ],
-  "vulnerabilityAlerts": {"automerge": true},
-  "lockFileMaintenance": {"enabled": true, "automerge": true}
+  "vulnerabilityAlerts": {
+    "automerge": true
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": ["* * 1-3 * *"]
+  },
+  "timezone": "Europe/Berlin",
+  "schedule": ["* * 1-3 * *"],
+  "updateNotScheduled": false,
+  "dependencyDashboard": {
+    "enabled": false
+  }
 }

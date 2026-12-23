@@ -1,11 +1,8 @@
 # Stock Scanner Application
 
-## Build Status
-[![Build Backend](https://github.com/DcBexter/newstockscanner/actions/workflows/build-backend.yml/badge.svg)](https://github.com/DcBexter/newstockscanner/actions/workflows/build-backend.yml)
-[![Build Frontend](https://github.com/DcBexter/newstockscanner/actions/workflows/build-frontend.yml/badge.svg)](https://github.com/DcBexter/newstockscanner/actions/workflows/build-frontend.yml)
-[![Deploy](https://github.com/DcBexter/newstockscanner/actions/workflows/deploy.yml/badge.svg)](https://github.com/DcBexter/newstockscanner/actions/workflows/deploy.yml)
-
----
+[![Build](https://img.shields.io/github/actions/workflow/status/DcBexter/newstockscanner/test-backend.yml?branch=master&label=Build)](../../actions/workflows/test-backend.yml)
+[![Security](https://img.shields.io/github/actions/workflow/status/DcBexter/newstockscanner/codeql.yml?branch=master&label=Security)](../../actions/workflows/codeql.yml)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/DcBexter)
 
 ## Tests
 
