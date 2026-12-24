@@ -42,4 +42,4 @@ You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), or D
 
 ---
 
-[Report a problem](../../issues) · [For developers](CONTRIBUTING.md)
+[Report a problem](../../issues) · [For developers](CONTRIBUTING.md) · [More software](https://dcbexter.github.io/en/)
