@@ -2,7 +2,7 @@
 fastapi==0.170.9
 uvicorn==0.58.0
 pydantic==2.14.4
-pydantic-settings==2.16.4
+pydantic-settings==2.17.0
 python-dotenv==1.2.5
 
 # Database
